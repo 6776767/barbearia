@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia PRO</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+      min-height:100vh;
+      padding:20px;
+      transition:0.3s;
+    }
+
+    body.light{
+      background:#f3f3f3;
+      color:#111;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .topbar h1{
+      color:#ffb300;
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .card{
+      background:#1a1a1a;
+      border-radius:20px;
+      padding:25px;
+      border:2px solid #ffb300;
+      box-shadow:0 0 20px rgba(0,0,0,0.4);
+      transition:0.3s;
+    }
+
+    body.light .card{
+      background:white;
+      color:black;
+    }
+
+    h2{
+      color:#ffb300;
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      margin-bottom:16px;
+      background:#2a2a2a;
+      color:white;
+      outline:none;
+    }
+
+    body.light input,
+    body.light select{
+      background:#ececec;
+      color:black;
+    }
+
+    button{
+      border:none;
+      border-radius:10px;
+      padding:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn-principal{
+      width:100%;
+      background:#ffb300;
+      color:black;
+    }
+
+    .btn-principal:hover{
+      transform:scale(1.02);
+      background:#ffd54f;
+    }
+
+    .mensagem{
+      margin-top:15px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    .agendamento{
+      background:#262626;
+      padding:18px;
+      border-radius:15px;
+      margin-bottom:15px;
+      border-left:5px solid #ffb300;
+      animation:fade 0.3s ease;
+    }
+
+    body.light .agendamento{
+      background:#efefef;
+    }
+
+    .agendamento h3{
+      color:#ffb300;
+      margin-bottom:10px;
+    }
+
+    .agendamento p{
+      margin-bottom:8px;
+    }
+
+    .botoes{
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn-excluir{
+      background:#ff3b3b;
+      color:white;
+      flex:1;
+    }
+
+    .btn-confirmar{
+      background:#00c853;
+      color:white;
+      flex:1;
+    }
+
+    .btn-editar{
+      background:#2979ff;
+      color:white;
+      flex:1;
+    }
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+      margin-bottom:20px;
+    }
+
+    .info-box{
+      background:#1a1a1a;
+      border:2px solid #ffb300;
+      border-radius:15px;
+      padding:20px;
+      text-align:center;
+    }
+
+    body.light .info-box{
+      background:white;
+    }
+
+    .info-box h3{
+      color:#ffb300;
+      margin-bottom:10px;
+    }
+
+    .login{
+      max-width:400px;
+      margin:80px auto;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .barbeiro-card{
+      background:#262626;
+      padding:15px;
+      border-radius:15px;
+      margin-bottom:10px;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .dashboard{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN CLIENTE -->
+  <div id="clienteTela" class="login card">
+
+    <h2>Criar Conta</h2>
+
+    <input type="text" id="clienteNome" placeholder="Seu nome">
+    <input type="email" id="clienteEmail" placeholder="Seu email">
+    <input type="password" id="clienteSenha" placeholder="Sua senha">
+
+    <button class="btn-principal" onclick="criarContaCliente()">
+      Criar Conta
+    </button>
+
+    <br><br>
+
+    <h2>Login Cliente</h2>
+
+    <input type="email" id="loginClienteEmail" placeholder="Seu email">
+    <input type="password" id="loginClienteSenha" placeholder="Sua senha">
+
+    <label style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+      <input type="checkbox" id="lembrarCliente" style="width:auto;">
+      Lembrar conta
+    </label>
+
+    <button class="btn-principal" onclick="loginCliente()">
+      Entrar como Cliente
+    </button>
+
+    <div class="mensagem" id="clienteMensagem"></div>
+
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginTela" class="login card">
+
+    <h2>Login Admin</h2>
+
+    <input type="text" id="loginUser" placeholder="Usuário">
+    <input type="password" id="loginSenha" placeholder="Senha">
+
+    <label style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+      <input type="checkbox" id="lembrarAdmin" style="width:auto;">
+      Lembrar conta
+    </label>
+
+    <button class="btn-principal" onclick="fazerLogin()">
+      Entrar
+    </button>
+
+    <div class="mensagem" id="loginMensagem"></div>
+
+  </div>
+
+  <!-- SISTEMA -->
+  <div id="sistema" class="hidden">
+
+    <div id="painelAdmin">
+
+    <div class="topbar">
+      <h1>Barbearia PRO</h1>
+
+      <button onclick="trocarTema()" class="btn-principal">
+        Alternar Tema
+      </button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+      <div class="info-box">
+        <h3>Total</h3>
+        <p id="totalAgendamentos">0</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Confirmados</h3>
+        <p id="confirmados">0</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Faturamento</h3>
+        <p id="faturamento">R$ 0</p>
+      </div>
+
+    </div>
+
+    </div>
+
+    <div class="container">
+
+      <!-- FORM -->
+      <div class="card">
+
+        <h2>Novo Agendamento</h2>
+
+        <form id="formulario">
+
+          <label>Nome</label>
+          <input type="text" id="nome">
+
+          <label>Telefone</label>
+          <input type="text" id="telefone">
+
+          <label>Serviço</label>
+          <select id="servico">
+            <option value="">Selecione</option>
+            <option value="Corte">Corte - R$40</option>
+            <option value="Barba">Barba - R$25</option>
+            <option value="Combo">Combo - R$60</option>
+            <option value="Pigmentação">Pigmentação - R$80</option>
+          </select>
+
+          <label>Barbeiro</label>
+          <select id="barbeiro">
+            <option value="">Selecione</option>
+            <option value="Jorge">Jorge Pica Cabelo ⭐ 4.9</option>
+            <option value="Coco">Barbeiro Coco ⭐ 4.8</option>
+            <option value="Ney">Ney Fade ⭐ 5.0</option>
+          </select>
+
+          <label>Data</label>
+          <input type="date" id="data">
+
+          <label>Horário</label>
+          <select id="horario"></select>
+
+          <button class="btn-principal" type="submit">
+            Agendar
+          </button>
+
+          <div class="mensagem" id="mensagem"></div>
+
+        </form>
+
+      </div>
+
+      <!-- LISTA -->
+      <div class="card">
+
+        <h2>Agendamentos</h2>
+
+        <div id="listaAgendamentos"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const horariosFixos = [
+      '09:00','10:00','11:00','12:00',
+      '13:00','14:00','15:00','16:00',
+      '17:00','18:00'
+    ];
+
+    const formulario = document.getElementById('formulario');
+    const mensagem = document.getElementById('mensagem');
+    const listaAgendamentos = document.getElementById('listaAgendamentos');
+    const selectHorario = document.getElementById('horario');
+
+    // CLIENTE
+    function criarContaCliente(){
+
+      const nome = document.getElementById('clienteNome').value;
+      const email = document.getElementById('clienteEmail').value;
+      const senha = document.getElementById('clienteSenha').value;
+      const clienteMensagem = document.getElementById('clienteMensagem');
+
+      if(nome === '' || email === '' || senha === ''){
+
+        clienteMensagem.style.color = 'red';
+        clienteMensagem.innerText = 'Preencha todos os campos!';
+        return;
+
+      }
+
+      const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+
+      const existe = clientes.some(cliente => cliente.email === email);
+
+      if(existe){
+
+        clienteMensagem.style.color = 'red';
+        clienteMensagem.innerText = 'Esse email já existe!';
+        return;
+
+      }
+
+      clientes.push({nome,email,senha});
+
+      localStorage.setItem('clientes', JSON.stringify(clientes));
+
+      clienteMensagem.style.color = '#00e676';
+      clienteMensagem.innerText = 'Conta criada com sucesso!';
+
+    }
+
+    function loginCliente(){
+
+      const email = document.getElementById('loginClienteEmail').value;
+      const senha = document.getElementById('loginClienteSenha').value;
+      const clienteMensagem = document.getElementById('clienteMensagem');
+
+      const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+
+      const cliente = clientes.find(cliente => {
+        return cliente.email === email && cliente.senha === senha;
+      });
+
+      if(cliente){
+
+        localStorage.setItem('clienteLogado', JSON.stringify(cliente));
+
+        const lembrar = document.getElementById('lembrarCliente').checked;
+
+        if(lembrar){
+          localStorage.setItem('clienteLogadoPermanente','true');
+        }
+
+        document.getElementById('clienteTela').classList.add('hidden');
+        document.getElementById('sistema').classList.remove('hidden');
+        document.getElementById('painelAdmin').classList.add('hidden');
+        document.getElementById('painelAdmin').classList.remove('hidden');
+
+      }else{
+
+        clienteMensagem.style.color = 'red';
+        clienteMensagem.innerText = 'Email ou senha inválidos!';
+
+      }
+
+    }
+
+    // LOGIN
+    function fazerLogin(){
+
+      const user = document.getElementById('loginUser').value;
+      const senha = document.getElementById('loginSenha').value;
+      const loginMensagem = document.getElementById('loginMensagem');
+
+      if(user === 'admin' && senha === '123456'){
+
+        const lembrar = document.getElementById('lembrarAdmin').checked;
+
+        if(lembrar){
+          localStorage.setItem('adminLogado','true');
+        }
+
+        document.getElementById('loginTela').classList.add('hidden');
+        document.getElementById('sistema').classList.remove('hidden');
+
+      }else{
+
+        loginMensagem.style.color = 'red';
+        loginMensagem.innerText = 'Login inválido';
+
+      }
+
+    }
+
+    // TEMA
+    function trocarTema(){
+      document.body.classList.toggle('light');
+    }
+
+    // HORÁRIOS
+    function carregarHorarios(){
+
+      selectHorario.innerHTML = '<option value="">Selecione</option>';
+
+      const data = document.getElementById('data').value;
+      const barbeiro = document.getElementById('barbeiro').value;
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      horariosFixos.forEach(horario => {
+
+        const ocupado = agendamentos.some(agendamento => {
+
+          return (
+            agendamento.data === data &&
+            agendamento.barbeiro === barbeiro &&
+            agendamento.horario === horario
+          );
+
+        });
+
+        if(!ocupado){
+
+          const option = document.createElement('option');
+          option.value = horario;
+          option.innerText = horario;
+          selectHorario.appendChild(option);
+
+        }
+
+      });
+
+    }
+
+    document.getElementById('data').addEventListener('change', carregarHorarios);
+    document.getElementById('barbeiro').addEventListener('change', carregarHorarios);
+
+    // DASHBOARD
+    function atualizarDashboard(){
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      document.getElementById('totalAgendamentos').innerText = agendamentos.length;
+
+      const confirmados = agendamentos.filter(a => a.status === 'Confirmado');
+
+      document.getElementById('confirmados').innerText = confirmados.length;
+
+      let total = 0;
+
+      confirmados.forEach(a => {
+
+        if(a.servico === 'Corte') total += 40;
+        if(a.servico === 'Barba') total += 25;
+        if(a.servico === 'Combo') total += 60;
+        if(a.servico === 'Pigmentação') total += 80;
+
+      });
+
+      document.getElementById('faturamento').innerText = `R$ ${total}`;
+
+    }
+
+    // MOSTRAR AGENDAMENTOS
+    function carregarAgendamentos(){
+
+      listaAgendamentos.innerHTML = '';
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      if(agendamentos.length === 0){
+
+        listaAgendamentos.innerHTML = '<p>Nenhum agendamento.</p>';
+        atualizarDashboard();
+        return;
+
+      }
+
+      agendamentos.forEach((agendamento, index) => {
+
+        listaAgendamentos.innerHTML += `
+
+          <div class="agendamento">
+
+            <h3>${agendamento.nome}</h3>
+
+            <p><strong>Telefone:</strong> ${agendamento.telefone}</p>
+            <p><strong>Serviço:</strong> ${agendamento.servico}</p>
+            <p><strong>Barbeiro:</strong> ${agendamento.barbeiro}</p>
+            <p><strong>Data:</strong> ${agendamento.data}</p>
+            <p><strong>Horário:</strong> ${agendamento.horario}</p>
+            <p><strong>Status:</strong> ${agendamento.status}</p>
+
+            <div class="botoes">
+
+              <button class="btn-confirmar" onclick="confirmarAgendamento(${index})">
+                Confirmar
+              </button>
+
+              <button class="btn-editar" onclick="editarAgendamento(${index})">
+                Editar
+              </button>
+
+              <button class="btn-excluir" onclick="excluirAgendamento(${index})">
+                Excluir
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+
+      });
+
+      atualizarDashboard();
+
+    }
+
+    // CONFIRMAR
+    function confirmarAgendamento(index){
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      agendamentos[index].status = 'Confirmado';
+
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+      // AUTO LOGIN
+    window.onload = function(){
+
+      const adminLogado = localStorage.getItem('adminLogado');
+      const clienteLogado = localStorage.getItem('clienteLogadoPermanente');
+
+      if(adminLogado === 'true'){
+
+        document.getElementById('loginTela').classList.add('hidden');
+        document.getElementById('clienteTela').classList.add('hidden');
+        document.getElementById('sistema').classList.remove('hidden');
+        document.getElementById('painelAdmin').classList.remove('hidden');
+
+      }
+
+      if(clienteLogado === 'true'){
+
+        document.getElementById('loginTela').classList.add('hidden');
+        document.getElementById('clienteTela').classList.add('hidden');
+        document.getElementById('sistema').classList.remove('hidden');
+        document.getElementById('painelAdmin').classList.add('hidden');
+
+      }
+
+      carregarAgendamentos();
+
+    }
+
+    carregarAgendamentos();
+
+    }
+
+    // EXCLUIR
+    function excluirAgendamento(index){
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      agendamentos.splice(index,1);
+
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+      carregarAgendamentos();
+      carregarHorarios();
+
+    }
+
+    // EDITAR
+    function editarAgendamento(index){
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      const a = agendamentos[index];
+
+      document.getElementById('nome').value = a.nome;
+      document.getElementById('telefone').value = a.telefone;
+      document.getElementById('servico').value = a.servico;
+      document.getElementById('barbeiro').value = a.barbeiro;
+      document.getElementById('data').value = a.data;
+
+      carregarHorarios();
+
+      setTimeout(() => {
+        document.getElementById('horario').value = a.horario;
+      },100);
+
+      agendamentos.splice(index,1);
+
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+      carregarAgendamentos();
+
+      window.scrollTo({top:0,behavior:'smooth'});
+
+    }
+
+    // FORM
+    formulario.addEventListener('submit', function(event){
+
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const telefone = document.getElementById('telefone').value;
+      const servico = document.getElementById('servico').value;
+      const barbeiro = document.getElementById('barbeiro').value;
+      const data = document.getElementById('data').value;
+      const horario = document.getElementById('horario').value;
+
+      const hoje = new Date();
+      const dataSelecionada = new Date(data);
+
+      hoje.setHours(0,0,0,0);
+      dataSelecionada.setHours(0,0,0,0);
+
+      if(
+        nome === '' ||
+        telefone === '' ||
+        servico === '' ||
+        barbeiro === '' ||
+        data === '' ||
+        horario === ''
+      ){
+
+        mensagem.style.color = 'red';
+        mensagem.innerText = 'Preencha todos os campos!';
+        return;
+
+      }
+
+      if(dataSelecionada < hoje){
+
+        mensagem.style.color = 'red';
+        mensagem.innerText = 'Data inválida!';
+        return;
+
+      }
+
+      const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+      const novoAgendamento = {
+        nome,
+        telefone,
+        servico,
+        barbeiro,
+        data,
+        horario,
+        status:'Pendente'
+      };
+
+      agendamentos.push(novoAgendamento);
+
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+      mensagem.style.color = '#00e676';
+      mensagem.innerText = 'Agendamento realizado!';
+
+      formulario.reset();
+
+      carregarAgendamentos();
+      carregarHorarios();
+
+    });
+
+    carregarAgendamentos();
+
+  </script>
+
+</body>
+</html>
